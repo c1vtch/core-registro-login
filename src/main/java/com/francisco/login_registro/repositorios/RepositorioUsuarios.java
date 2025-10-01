@@ -1,0 +1,16 @@
+package com.francisco.login_registro.repositorios;
+
+import java.util.List;
+
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
+
+import com.francisco.login_registro.modelos.Usuario;
+
+@Repository
+public interface RepositorioUsuarios extends CrudRepository<Usuario, Long> {
+    List<Usuario> findAll();
+    Usuario findByNombreUsuario(String nombreUsuario);
+    Usuario findByNombreUsuarioAndPassword(String nombreUsuario, String password);
+    Usuario save(Usuario usuario);
+}
